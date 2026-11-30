@@ -1,22 +1,28 @@
 # 2026-11-30 时间序列 Agent / Reasoning 晨间简报
 
-- 检索时间：2026-11-30 10:05 CST（Asia/Shanghai）。
+- 检索时间：2026-11-30 15:33 CST（Asia/Shanghai；下午补检）。
 - 时间窗口：2026-08-30 至 2026-11-30（含首尾）。论文日期以 arXiv v1 `published` 为准；项目日期以 GitHub 创建、推送时间与仓库提交记录为准。
 - 增量参照：2026-11-29 晨报。只收录新发现、可核验的工程变化或复核结论，不重复此前已报论文。
 
 ## 今日结论
 
-1. **没有可核验的新增时序论文首发。** 四类 arXiv 查询的最新直接命中仍集中于 2026-11-25（基础模型/推理）与 2026-11-20（Agent），均已在前序晨报覆盖；周末不将索引尚未更新误写为研究停滞。
+1. **下午补检新增两项 11 月 27 日的直接研究。** 卫星图像时序基础模型的空间泛化基准指出冻结表征在未见地区显著退化；四小时光伏预测则以残差多尺度与晴空指数持久性建模近期偏差。两者均以 arXiv v1 日期为准，早于本期但未在上午可用快照中出现。
 2. **新增值得跟踪的工程候选：`audit.papers`。** 该项目将时序预测研究做成“人审门禁 + 可追溯谱系 + 时间泄漏检测”的多 Agent 流程，和评测 harness 的需求高度吻合；但 Agent 尚只对脚本化假 provider 运行、真实数据 pilot 尚未执行，应按早期工程而非已验证系统使用。
-3. **光伏功率预测没有新增直接首发。** 查询高位新稿多为材料、成本、微电网或组件缺陷，未混入功率预测；近期仍应优先复现此前收录的 XAI/可复现部署研究。
+3. **光伏功率预测有一项补到的直接首发。** 新工作报告四个残差尺度和晴空指数候选在澳大利亚站点与比利时省级聚合上的回溯结果；其增益仍须以严格的预测原点和天气信息可得性复现。
 
 ## 1. 时间序列基础模型最新研究
 
-### 本日新增首发为空（已核验）
+### [2026-11-27] [Spatial Generalization of Satellite Image Time Series Foundation Models](https://arxiv.org/abs/2611.37724)
 
-- 来源与日期：2026-11-30 复核 [arXiv Atom API：`time series` / `timeseries`，三个月窗口按提交日倒序](https://export.arxiv.org/api/query?search_query=all:%22time%20series%22%20AND%20submittedDate:%5B202608300000%20TO%20202611302359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending)。最新直接相关 v1 仍为 2026-11-25 的 [C2LoRA-TS](https://arxiv.org/abs/2611.34206)、[CovNovBench](https://arxiv.org/abs/2611.33732) 与 Analemma，均已收录。
-- 简短摘要：本轮未发现晚于前报的 TSFM 首发；查询时间、v1 日期和快照应一同记录，避免把论文修订或搜索排序变化误当作方法更新。
-- 相关性判断：**高（TSFM 证据追踪）**。基础模型比较应固定滚动切分、协变量可得时间与版本，才能让 Agent 的选择可审计。
+- 来源与日期：arXiv v1 `published` 为 2026-11-27 16:40 UTC；在本期下午对 [三个月窗口的 `time series` 查询](https://export.arxiv.org/api/query?search_query=all:%22time%20series%22%20AND%20submittedDate:%5B202608300000%20TO%20202611302359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending)中确认。
+- 简短摘要：论文在欧洲 18 组空间迁移上比较四个冻结的卫星图像时序基础模型，并以 SEMIS 考察辅助变量作为输入或预训练目标。未见地区均有明显性能下降；辅助变量做输入偏向域内分数，做预训练目标则更有利于跨域，但结论依赖变量与源—目标区域组合。
+- 相关性判断：**中高（TSFM / 空间外推）**。它不是通用数值预测基础模型，却直接提醒时序 Agent：不能只在随机切分上选模型；应把站点/区域留出和协变量在预测原点的可得性写进 harness。
+
+### [2026-11-27] [TokAudit: Auditing What Extra Capacity Buys in Time-Series Tokenizers](https://arxiv.org/abs/2611.37477)
+
+- 来源与日期：arXiv v1 `published` 为 2026-11-27 13:54 UTC。
+- 简短摘要：TokAudit 用噪声重放，将时序 tokenizer 增容带来的重建收益分为条件均值状态成分与噪声成分，并同时报告 token 占用、Gaussian 参考和下游效用。作者指出：点式 codec 的方差增大可能反而恶化单次状态误差，而窗口压缩瓶颈在更高信噪比下更偏向保留状态。
+- 相关性判断：**中高（TSFM 表征审计）**。适合成为 token/压缩型 TSFM 的评测附加项：Agent 不应仅根据 reconstruction loss 或容量规模推荐模型，而要检查增益是否转化为稳定的下游预测效用。
 
 ## 2. 时间序列建模 Agent 最新研究
 
@@ -50,16 +56,16 @@
 
 ## 5. 光伏功率预测最新研究
 
-### 本日新增首发为空（已核验）
+### [2026-11-27] [A Retrospective Study of Multiscale Power Residuals and Clear-sky-index Persistence for Four-hour Photovoltaic Forecasting](https://arxiv.org/abs/2611.37438)
 
-- 来源与日期：2026-11-30 复核 [arXiv Atom API：`photovoltaic` / `solar power`，三个月窗口按提交日倒序](https://export.arxiv.org/api/query?search_query=all:%28photovoltaic%20OR%20%22solar%20power%22%29%20AND%20submittedDate:%5B202608300000%20TO%20202611302359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending)。未发现晚于已报 2026-11-19 的直接 PV 功率预测首发；高位新稿不属于预测任务。
-- 简短摘要：继续优先复核此前收录的 [Explainable AI for Solar PV Power Forecasting](https://arxiv.org/abs/2611.25894) 的时间有序验证、校准和可复现部署主张，而非将材料或微电网论文错误归入预测研究。
-- 相关性判断：**高（PV 预测复现）**。对比必须冻结预测起点可得的 NWP/观测版本；随机切分或使用未来实测天气不能证明线上收益。
+- 来源与日期：arXiv v1 `published` 为 2026-11-27 13:26 UTC；下午补检在 [`photovoltaic` / `solar power` 三个月窗口查询](https://export.arxiv.org/api/query?search_query=all:%28photovoltaic%20OR%20%22solar%20power%22%29%20AND%20submittedDate:%5B202608300000%20TO%20202611302359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending)中确认。
+- 简短摘要：CIFT 以天气条件下功率响应的有符号残差，结合四个残差尺度及映射到目标时刻太阳包络的最新 daylight power-to-envelope ratio，完成四小时、16 个十五分钟步长预测。作者在 8 个澳大利亚站点和 10 个比利时省级聚合的回溯期报告，多尺度较单尺度降低 0.21–0.31 个容量归一化 MAE 百分点，加入晴空指数候选再降低 0.45–0.58 点；结果为作者报告，尚未独立复现。
+- 相关性判断：**高（PV 功率预测）**。方法把短期功率偏差显式向前传递，适合作为 NWP/TSFM 基线旁的诊断型候选；必须检查每个预测原点的气象预报版本、日出日落处理、跨站泛化及多时段稳定性。
 
 ## 6. DailyArXiv 补检结论
 
-- 来源与日期：2026-11-30 检查 [DailyArXiv 仓库](https://github.com/zezhishao/DailyArXiv)。GitHub 元数据的最近推送时间仍为 2026-11-05，README 的 `Time Series` 栏此前亦停在 11 月初，因此不能将其沉默解释为后续无新稿。
-- 简短摘要：本期以 arXiv 原始 Atom 查询作为新稿判断依据；DailyArXiv 只保留作历史交叉检索，降级为非时效性信号。
+- 来源与日期：2026-11-30 直接读取 [DailyArXiv `master` README 的 Time Series 栏](https://github.com/zezhishao/DailyArXiv/blob/master/README.md#time-series)及仓库元数据。README 明示 `Last update: 2026-11-06`，而仓库最近推送为 2026-11-05 22:11 UTC。
+- 简短摘要：栏内确有三个月窗口相关论文，如 [Thermally Conditioned Time-Series Forecasting of Grain Growth](https://arxiv.org/abs/2611.06843) 和 [Gfm4Mtsad](https://arxiv.org/abs/2611.06441)（均为 2026-11-04 v1，已在前报补检）；也包含 AdaMamba，但其 README 收录日期为 11 月而 arXiv v1 是 2026-04，故超窗、降优先级。它没有覆盖本期 11 月 27 日的新命中，不能作为空结果或“最新”判断。
 - 相关性判断：**中（研究雷达可靠性）**。自动聚合源应记录其自身刷新时间，过期索引不能成为“空结果”的证据。
 
 ## 7. 检索范围与限制
