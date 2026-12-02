@@ -26,6 +26,10 @@
 
 ## 2. 时间序列建模 Agent 最新研究
 
+- **2026-11-02｜[Detect, Repair and Audit: A Hierarchical Multi-Agent Defense Against Adversarial Attacks in Energy Forecasting](https://arxiv.org/abs/2611.02310)｜[DailyArXiv Time Series 条目](https://github.com/zezhishao/DailyArXiv#time-series)**
+  - 摘要：面向能源负荷预测的分层防御框架：本地控制中心以多智能体强化学习检测输入攻击并修复信号，审计关键虚拟电厂场景再由具有人在回路的、证据驱动 LLM 审计 Agent 复核。
+  - 相关性判断：**中高（能源预测 Agent / 安全 harness）**。可将“检测—修复—审计”的职责隔离用于时序 Agent 评测；需在严格时间截断下报告攻击延迟、修复对预测误差的副作用与人工复核成本。
+
 - **2026-10-29｜[TSFLab: A Self-Improving Agent-Agnostic Workbench for Time Series Forecasting Research](https://arxiv.org/abs/2610.40901)｜[官方代码](https://github.com/D2I-Group/TSFLab)**
   - 摘要：提出面向编码 Agent 的共享时序研究工作台，提供方法/数据目录、实验运行器和可持续维护机制；论文覆盖复现、基准和 Agent 驱动方法开发，并报告较基线更高的完成率和更低的新 token 消耗。
   - 相关性判断：**高（Agent harness）**。最直接的可复现研究基础设施候选；先将其默认切分、模型实现来源、许可证和 GPU/数据访问隔离纳入审计。
@@ -68,6 +72,10 @@
 
 ## 5. 光伏功率预测最新研究
 
+- **2026-11-01｜[Uncertainty-Aware Joint Generative Modeling of Fault Event Sequences and Sensor Time Series in Solar PV Plants](https://arxiv.org/abs/2611.01425)｜[DailyArXiv Time Series 条目](https://github.com/zezhishao/DailyArXiv#time-series)**
+  - 摘要：用 Transformer Hawkes Process 编码故障事件、iTransformer 编码传感器时序，经 co-attention 融合，再分别生成未来传感器轨迹和故障事件；应用聚焦光伏电站的预测性维护与能量优化。
+  - 相关性判断：**中（PV 运行时序，非直接功率预测）**。可作为“功率预测 + 故障/可用率”多模态 Agent 的数据与不确定性建模线索；不应与直接光伏功率点/分位数预测混报。
+
 - **2026-11-16｜[Weather-aware contrastive state-space learning for probabilistic photovoltaic power forecasting under high irradiance variability](https://www.nature.com/articles/s41598-026-78434-0)**
   - 摘要：以天气感知对比学习和状态空间建模进行概率光伏预测，针对高辐照波动条件；论文给出正式发布日期和不确定性量化语境。
   - 相关性判断：**中高（PV 时序预测）**。可作为非 Transformer 对照；要在跨站点、不同天气季节和校准覆盖率下复验。
@@ -80,4 +88,4 @@
 
 - 来源包括 arXiv 原始论文页、官方 GitHub 仓库/Release、期刊原始页面和项目 README；未将日期不确定的搜索命中写入主体。
 - GitHub 活跃度为 2026-12-02 检索快照，项目描述和论文摘要不等于独立复现实证；本次未执行第三方代码。
-- 已按项目规则补检光伏功率预测；DailyArXiv 的公开 `Time Series` 板块更新滞后，因此仅作线索补充，未作为日期或研究结论的主证据。
+- 已按项目规则补检光伏功率预测；DailyArXiv 的公开 `Time Series` 板块最后更新于 2026-11-06，发现并补入两篇窗口内条目（2026-11-02 的能源预测多 Agent 安全/审计、2026-11-01 的太阳能 PV 多模态生成时序）。该板块未列出 Timer-M1、TimeEvo、TSFLab、CastReasoner、`t_0` 或 IMPACT；对其后的 11 月中下旬研究不应据此推断不存在，故仍以 arXiv 原始页为主证据。
