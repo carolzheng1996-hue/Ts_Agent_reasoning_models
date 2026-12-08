@@ -44,7 +44,23 @@
   - 摘要：用 LLM 提议并修改统一的 `predict()` 实现，只有在冻结的隐藏评测流水线上提升时才保留改动；将数据/评测、可变训练脚本和研究指令拆分。
   - 相关性判断：**高（时序 AutoML Agent / harness）**。评测冻结与接受/拒绝闭环很契合研究 Agent；当前来源为作者论文页，建议下轮以 arXiv/代码页补核作者、版本和许可后再提高优先级。
 
-## 4. GitHub 项目观察
+## 4. 光伏功率预测最新研究
+
+- **2026-11-19｜[Explainable AI for Solar PV Power Forecasting: From Model Selection to Trustworthy, Reproducible Deployment](https://arxiv.org/abs/2611.25894)**
+  - 摘要：面向日前 PV 功率预测提出包含自动化模型搜索、严格时间切分、保序校准和 XAI 的可复现工作流；论文强调特征选择与验证协议会显著影响结论。
+  - 相关性判断：**高（光伏预测评测 / AutoML）**。可作为 Agent 做模型选择与解释输出的约束；目前证据主要来自单站点实验，不能据此断言跨区域泛化。
+
+- **2026-10-29｜[IMPACT: Inverter-Informed Multimodal Learning for Photovoltaic Generation Forecasting](https://arxiv.org/abs/2610.40418)**
+  - 摘要：融合历史功率、逆变器级空间云动态、太阳几何和气象状态，进行 10--110 分钟概率 PV 功率预测，并采用在线自适应保序校准。
+  - 相关性判断：**高（多变量 / 概率光伏预测）**。逆变器级输入可启发 Agent 做特征可用性检查；不同电站、传感器密度和滚动时间切分下的稳健性仍待复验。
+
+- **2026-09-29｜[Physics-Informed State Space Models for Day-Ahead Photovoltaic Power Forecasting](https://arxiv.org/abs/2610.14014)**
+  - 摘要：把太阳几何、辐照度、温度与逆变器限制构成的可微物理基线，与选择性状态空间模型对 NWP 残差的修正结合，用于 24 小时日前预测。
+  - 相关性判断：**中高（物理约束建模）**。适合进入 Agent 的“物理基线—残差模型”工具链；论文基于单一公用事业级站点的一年数据，外推能力尚不确定。
+
+## 5. GitHub 项目观察
+
+### 时间序列
 
 - **2026-10-04 创建、2026-11-23 推送｜[TensorLink-AI/ephemeris-mcp](https://github.com/TensorLink-AI/ephemeris-mcp)**
   - 摘要：为 MCP 客户端提供多个零样本时序基础模型的概率预测、路由与集成接口。
@@ -62,8 +78,16 @@
   - 摘要：自主优化 Agent harness 的工程，迭代提示、工具与编排并通过基准评分决定是否保留。
   - 相关性判断：**中（AutoML/harness 方法）**。可借鉴变更—评测—接受/拒绝机制；在时序任务中必须使用未见未来的隐藏滚动验证集。
 
-## 5. 检索覆盖与待办
+### 光伏功率预测
 
-- 已检查 arXiv 摘要页、论文作者页、GitHub 项目主页/API 元数据及 AI HOT 最新日报接口；AI HOT 本轮未返回可直接归入四个主题且日期可核验的增量。
+- **2024-11-26 创建、2026-09-30 最近推送｜[jerryppeng/HelioTAF](https://github.com/jerryppeng/HelioTAF)**
+  - 摘要：论文配套实现，结合天空图像序列、气象特征与时间注意力，面向短期 PV 功率预测。
+  - 相关性判断：**中（光伏多模态基线）**。仓库在三个月窗口内有可核验推送，适合作为图像/气象融合复现起点；其创建较早、并非 Agent 或通用 harness，故降为观察项。
+
+## 6. DailyArXiv 补检、检索覆盖与待办
+
+- **DailyArXiv 补检（2026-12-08）**：已检查 [zezhishao/DailyArXiv 的 README「Time Series」板块](https://github.com/zezhishao/DailyArXiv#time-series)及其 README 最新自动更新提交（2026-11-05 22:11 UTC；默认分支为 `master`）。该板块最后条目日期为 **2026-11-04**，虽处于本期三个月窗口内但索引已停滞，不能覆盖 12 月新增预印本。
+- **补入/日期一致性结论**：[Chronos-2](https://arxiv.org/abs/2610.41956v1) 与 [TSFM Meets LLM: Context as Covariates](https://arxiv.org/abs/2611.05515v1) 为板块内的相关近窗条目，已在 12 月 7 日简报补入并在本日去重；[Graph Foundation Models Can Become Effective Multivariate Time Series Anomaly Detectors](https://arxiv.org/abs/2611.06441v1) 相关但偏异常检测适配，维持低优先级观察。DailyArXiv 的展示日期是索引日期，故本简报始终以 arXiv v1 日期排序。
+- 已检查 arXiv API、作者论文页、GitHub 项目主页/API 元数据及 AI HOT 最新接口；AI HOT 本轮返回异常状态，未将其作为任何事实性条目来源。
 - 12 月 4—8 日未发现可确认日期的直接新预印本；该结论只表示本轮覆盖，非领域完备性声明。
 - 下轮优先补核 `Beyond Brute-Force AutoML` 的正式预印本和代码，跟踪 LLMDP-U、MTS-CFM 是否开放实现，并按目标数据集的滚动 backtest 验证所有工具项目。
