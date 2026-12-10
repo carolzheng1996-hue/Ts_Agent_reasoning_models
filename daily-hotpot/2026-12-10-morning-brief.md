@@ -46,9 +46,33 @@
   - 摘要：固定预测工具并施加模拟预算，让 Agent 为电力、共享单车等案例选择模型、历史窗口和预测期，以误差与成本联合评分。
   - 相关性判断：**高（reasoning / harness）**。可作为评价“何时调用何种预测工具”的起点；领域覆盖仍有限，不能替代业务数据上的滚动回测。
 
-## 4. GitHub 上值得跟踪的新项目
+## 4. 光伏功率预测最新研究
+
+- **2026-11-19｜[Explainable AI for Solar PV Power Forecasting: From Model Selection to Trustworthy, Reproducible Deployment](https://arxiv.org/abs/2611.25894)**
+  - 摘要：面向日前光伏功率预测，比较自动模型搜索与可解释性工作流；在葡萄牙公开电站数据上，论文报告最佳模型的 nRMSE 为装机容量的 11.6%，并以保序时间切分与共形校准检查区间覆盖率。
+  - 相关性判断：**高（光伏预测 / Agent 评测协议）**。其关键价值是把特征可得性、基线、时间切分与校准放入同一可复现流程，适合作为光伏预测 Agent 的 harness 约束；单站结果不应直接外推到跨区域泛化。
+
+- **2026-11-01｜[Uncertainty-Aware Joint Generative Modeling of Fault Event Sequences and Sensor Time Series in Solar PV Plants](https://arxiv.org/abs/2611.01425)**
+  - 摘要：联合建模太阳能电站故障事件序列与传感器时序，以条件扩散生成未来传感器轨迹、以点过程生成后续事件，用于预测维护与故障预警。
+  - 相关性判断：**中（光伏运行时序）**。并非直接功率预测，但适合把功率预测 Agent 扩展到“发电量—设备状态—维护”联合决策；需区分仿真质量和真实告警收益。
+
+- **2026-10-29｜[IMPACT: Inverter-Informed Multimodal Learning for Photovoltaic Generation Forecasting](https://arxiv.org/abs/2610.40418)**
+  - 摘要：针对 10–110 分钟预测期，融合电站历史、逆变器空间云动力、未来可知太阳几何与当前气象，以分位数预测并用在线自适应共形校准修正不确定性。
+  - 相关性判断：**高（短临光伏 / 概率预测）**。为 Agent 提供“按预测原点区分已知未来物理量与未知天气量”的输入模板；需以同一站点、同一气象可得性和滚动预测期复核其比较。
+
+- **2026-10-20｜[Foundation-Style Pretraining for Scalable and Transferable Distributed PV Forecasting](https://arxiv.org/abs/2610.27763)**
+  - 摘要：用 479 个分布式光伏站点预训练跨站、多预测期模型，把历史功率、观测气象、未来数值天气预报（NWP）和时间编码统一为序列补全，并在空间留出站点上评测零样本泛化。
+  - 相关性判断：**高（领域 TSFM / 冷启动）**。这是将基础模型思路落到光伏的直接候选；Agent 应显式记录 NWP 发布时刻与版本，避免把事后修订的天气资料泄漏到预测中。
+
+- **2026-10-12｜[Constructed regional photovoltaic generation fields improve ultra-short-term distributed solar forecasting](https://arxiv.org/abs/2610.16110)**
+  - 摘要：将离散电站读数构造成区域光伏发电场，再结合未来卫星短波辐射与气象预报进行区域到站点预测；论文在其留出站点评测中报告相对最佳单站时间模型约 10% 的 MAE 降幅。
+  - 相关性判断：**中高（空间协同 / 工具选择）**。提示 Agent 在站点密集、云团快速移动时可选择区域场模型；必须检验卫星产品的实时时延与目标站点是否真正空间留出。
+
+## 5. GitHub 和 HuggingFace 上值得跟踪的新项目
 
 > 日期来自 GitHub REST API；项目描述来自仓库元数据/README，尚未逐一复现实验。零 star 或无发布物的项目仅作线索，不作为能力证据。
+
+### 时间序列
 
 - **2026-11-22 创建、2026-12-09 推送｜[DobricLilujun/tsfm-trl](https://github.com/DobricLilujun/tsfm-trl)**
   - 摘要：宣称提供面向 46 个开源 TSFM 的统一 API、兼容性矩阵、效果扫描与 reward/RL 后训练 benchmark harness。
@@ -66,8 +90,13 @@
   - 摘要：自述为通过实验改进机器学习模型的自治 Agent。
   - 相关性判断：**低到中（通用 AutoML 线索）**。与时序领域并非直接对应，只有在其支持时间序列切分、预测期协议和可复现实验账本后，才值得纳入时序 AutoML 候选。
 
+### 光伏功率预测
+
+- 本轮以 `photovoltaic / solar + forecasting / prediction` 检索 GitHub 新建仓库，并检查论文页是否提供官方代码；截至检索时刻，**未发现能确认在窗口内新建、且有明确光伏功率预测实现与可复现实验说明的高优先级 GitHub 或 HuggingFace 项目**。搜索结果中的“solar system”、泛化销售预测与无说明仓库已剔除，避免将关键词命中误写成光伏预测项目。
+
 ## 覆盖、筛选与下一步
 
 - 本轮检索了 arXiv、OpenReview、项目/论文主页、GitHub Search 与 GitHub REST API；并复核了 [Awesome Time Series Forecasting](https://github.com/TongjiFinLab/awesome-time-series-forecasting) 和 [Awesome Time Series Papers](https://github.com/TSCenter/awesome-time-series-papers) 作为发现入口。清单站不是日期或性能的唯一证据。
+- **DailyArXiv 补检结论**：已检查 [zezhishao/DailyArXiv README 的 Time Series 栏](https://github.com/zezhishao/DailyArXiv#time-series)。该 README 自报最后更新为 **2026-11-06**，故不能作为 11 月 6 日后的发现依据；不过其近窗条目中确有 **GlucoAgent（2026-11-03）** 与太阳能电站事件/传感器时序论文（2026-11-01，已补入第 4 节）。原稿的 TimeH2O、LLMDP-U、TimEvolve、ChronoScribe、FWBench 均不在该快照中，原因是其首发日晚于快照或该关键词索引未收录，并非“无相关论文”。
 - 已过滤首发早于 2026-09-10 的论文与仓库；会议录用但无法确认近窗公开日期的条目没有作为“最新研究”纳入。未发现 12 月 10 日当天可由原始来源确认的高相关论文首发。
 - 建议下一步：用同一滚动时间切分，对 **TimeH2O / t0 / Chronos-2** 做概率预测与校准比较；随后以 **FWBench 或 CastWorld 的过程指标** 约束 Agent 的模型选择、预算和未来信息隔离。
