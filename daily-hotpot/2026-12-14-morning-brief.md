@@ -64,6 +64,7 @@
 
 ## 5. 检索范围、空窗与下步
 
+- **2026-12-14 补检｜[zezhishao/DailyArXiv 的 Time Series 栏](https://github.com/zezhishao/DailyArXiv#time-series)**：README 标注最后更新为 **2026-11-06**，该栏目最新一批的日期为 **2026-11-04**。其中 [Graph Foundation Models Can Become Effective Multivariate Time Series Anomaly Detectors](https://arxiv.org/abs/2611.06441)（2026-11-04）直接关联时序基础模型/异常检测，及 [From Reconstruction to Imputation: Test-Time Optimization for Missing Time-Series Channels](https://arxiv.org/abs/2611.06612)（2026-11-04）关联时序补全；两者均在三个月窗口内，但不是本日新增，故只作降优先级观察项。**相关性判断：中高**——DailyArXiv 可提供主题线索，但其更新时间明显落后于本轮 arXiv 查询，不能作为本周预印本覆盖的唯一来源。
 - 主检索使用 arXiv API/论文页、OpenReview、GitHub Search 与 GitHub REST API，并复核 README。12 月 14 日为周日；本轮没有发现 12 月 11–14 日由一手论文页确认的、直接属于 TSFM / 时序 Agent / 时序 reasoning 的新首发，因此未虚构日更论文条目。
 - 仅保留 2026-09-14 之后的主项。GitHub 创建/推送时间是活跃度信号，不代表代码质量、论文正确性或可复现效果；README 中的性能或状态均已按作者自述处理。
 - 下轮优先行动：将 `walkforward-lab` 的 future-independence 检查扩展到文本、气象与工具返回值；对 `audit.papers` / `quantlab` 验证真实 LLM 运行轨迹；对新增异常 Agent 做“报告发布时间晚于异常”与“报告—设备错配”两类泄漏测试。
