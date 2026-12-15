@@ -75,3 +75,47 @@
 - **2026-12-15 补检｜[zezhishao/DailyArXiv 的 Time Series 栏](https://github.com/zezhishao/DailyArXiv#time-series)**：README 可见最后更新为 **2026-11-06**，Time Series 栏中最新相关批次日期为 **2026-11-04**。其中 [Graph Foundation Models Can Become Effective Multivariate Time Series Anomaly Detectors](https://arxiv.org/abs/2611.06441) 与 [From Reconstruction to Imputation: Test-Time Optimization for Missing Time-Series Channels](https://arxiv.org/abs/2611.06612) 均在三个月窗口内，分别涉及基础模型迁移与时序补全，相关性为**中高**；但它们并非本日新增，且 DailyArXiv 与当前日期存在更新滞后，故降优先级，不作为新近覆盖的唯一来源。
 - 主检索使用 arXiv 论文页、Hugging Face 官方模型/论文页、GitHub 仓库和工作流/PR 页面。仅保留窗口内、能核验日期的主项；性能数值均为作者报告，尚非独立复现结论。
 - 下轮优先：检查 12 月中下旬 arXiv 新投递；对 TimEvolve 类系统建立严格的 origin-time 信息集快照；把 PV 的物理约束、预测区间与泄漏检测做成 Agent 的回归测试。
+
+## 7. 20:31 CST 补充检索与更正
+
+> 本节来自 arXiv API、GitHub REST API 和项目 README 的二次检索，**更正本简报开头“12 月 11 日之后无直接新首发”的结论**。以下日期均由一手来源确认。
+
+### 7.1 新近基础模型
+
+- **2026-12-14｜[MTSFM: A Manufacturing Time-Series Foundation Model from Heterogeneous Industrial Data](https://arxiv.org/abs/2612.21660)**
+  - 摘要：从 105 个候选集筛得 65 个、覆盖 11 个制造领域的时序数据做持续预训练，支持过程预测与故障分类；作者在 3 个公开预测任务上报告相对通用 backbone 平均 MSE 降 3.6%，4 个分类任务 macro-F1 从 74.1 提至 77.8。
+  - 相关性判断：**高（领域 TSFM + Agent 评测接口）**。其按决策尺度设置 horizon、按工况切分的协议适合纳入 Agent 的验证门槛；目前仍是单篇预印本，应做跨工厂和严格时间切分复验。
+
+- **2026-12-12｜[Predictive Sparse Autoencoders: A JEPA Objective for Mechanistic Interpretability of Time-Series Foundation Models](https://arxiv.org/abs/2612.19921)**
+  - 摘要：JEPA-SAE 以联合嵌入预测学习 TSFM 激活字典，提取斜率、极值、尖峰、趋势和季节性等时序概念；作者称其较逐位置重构 SAE 更可解码、更易分离而不损失重构保真度。
+  - 相关性判断：**高（TSFM reasoning/可审计性）**。可作为 Agent 的模型解释证据层，不能替代预测性能与因果干预验证。
+
+- **2026-12-11｜[PoSE: Complementary Predictive and Structural Energies for Time Series Anomaly Detection](https://arxiv.org/abs/2612.18552)**
+  - 摘要：将预测能量与多尺度窗口统计的结构偏离结合，以缓解异常进入历史窗口后预测器“跟随异常”的问题；作者说明多变量结果不稳定且归一化依赖干净历史。
+  - 相关性判断：**中高（TSFM 监测工具）**。适合作为 Agent 的候选 detector；必须冻结阈值、历史窗口和数据修订版本。
+
+### 7.2 Agent、AutoML 与 reasoning
+
+- **2026-12-14 创建、2026-12-15 最近推送｜[arav7781/timeseries-harness](https://github.com/arav7781/timeseries-harness)**
+  - 摘要：供应链预测/计划 Agent harness，README 说明 LLM 仅负责规划与解释、数值由确定性代码计算；包含滚动回测、naive baseline、工具分级审批、数值溯源和哈希链审计。
+  - 相关性判断：**高（端到端 TS Agent/harness）**。数字追溯和写入/外联审批值得直接复用；项目极新，README 功能和效果尚缺独立基准。
+
+- **2026-12-04｜[Beyond Brute-Force AutoML: An AI-Driven Autonomous Method for Time-Series Model Discovery](https://arxiv.org/abs/2612.07372)**
+  - 摘要：LLM 修改单一的预测函数，仅在冻结留出评测改善时保留变更；作者在 M5 上报告 seasonal-naive WRMSSE 从 0.807 降至 0.542，并记录被拒绝的实验想法，同时承认单一留出集的选择偏差风险。
+  - 相关性判断：**高（评测驱动 AutoML Agent）**。应加上多 forecast-origin、封存终测集和试验预算，不能将单窗口改进视为泛化结论。
+
+- **2026-12-05｜[Nuwa：Evaluation-Grounded Agentic Construction of Time Series Forecasting Systems](https://github.com/Oryxo/NUWA)｜[OpenReview](https://openreview.net/forum?id=M7a9vo8Nj6)**
+  - 摘要：NeurIPS 2026 项目让 Agent 在受控条件下修改编码器、外生变量或超参，以验证误差决定接受/继续/停止；仓库公开 12,893 条 forecasting runs。
+  - 相关性判断：**高（系统构建 Agent）**。重点审计其 validation 驱动的 Design Memory 是否与最终测试集隔离。
+
+- **2026-12-06｜[RECAST: Context-Aware Forecast Revision via Large Language Models](https://arxiv.org/abs/2612.09949)**
+  - 摘要：比较 TSFM 选择、代码生成、直接修订三种 LLM 增强范式，提出让 LLM 在文本上下文下直接修订 TSFM 预测；作者在三个多模态预测基准上报告领先结果。
+  - 相关性判断：**高（TSFM+LLM reasoning）**。必须审计新闻/报告的发布时间，避免事后文本泄漏。
+
+- **2026-12-03｜[LLMDP-U: Compiling LLM Reasoning into Persistent Time-Series Anomaly Detectors](https://arxiv.org/abs/2612.05082)**
+  - 摘要：LLM 基于参考前缀生成并验证系列专用 Python 检测程序，后续数值评分无需再调用 LLM；作者在离线、transductive 设置报告 Average VUS-PR 0.5498。
+  - 相关性判断：**高（reasoning 编译为可审查工件）**。适合 sandbox 与未来信息扫描；不得把 transductive 结果直接外推到在线部署。
+
+- **2026-12-06 创建、2026-12-15 最近推送｜[moti4k/RigorML](https://github.com/moti4k/RigorML)**
+  - 摘要：供 Codex/Claude Code 使用的 ML 实验 harness，提供保留 baseline、同切分比较、导出预测验证，以及 rolling evaluation/time-panel model 工作流。
+  - 相关性判断：**中高（通用 ML/AutoML harness）**。固定切分、预算和导出校验可迁移到 TS AutoML，但 README 性能须按其协议独立复验。
