@@ -1,8 +1,8 @@
 # 2026-12-17 时间序列 Agent / Reasoning 晨间简报
 
-- 检索时间：2026-12-17 09:12–09:20 CST（Asia/Shanghai）。
+- 检索时间：2026-12-17 09:12–10:18 CST（Asia/Shanghai；10:18 复检 arXiv 新批次）。
 - 时间窗口：**2026-09-17 至 2026-12-17**（含首尾）。论文日期采用 arXiv v1 提交日；项目日期采用 GitHub API 的创建、推送或仓库更新时间。只有可由一手页面确认日期的条目列为主条目。
-- 本日结论：**本轮最值得跟进的是从“逐点预测”走向“物理状态表征与路径级不确定性”的 TSFM 能力。** Saturn 显式追求对物理动态的紧凑表示；AskTwice 以额外一次查询把冻结分位数预测器变成路径生成器。Agent 侧今天没有比已有 Nuwa/TimEvolve 更晚的、直接面向通用时序建模的新首发；工程项目则继续向可审计的数值执行、复跑和异常处理靠拢。
+- 本日结论：**本轮最值得跟进的是从“逐点预测”走向“物理状态表征与路径级不确定性”的 TSFM 能力。** Saturn 显式追求对物理动态的紧凑表示；AskTwice 以额外一次查询把冻结分位数预测器变成路径生成器。10:18 的 arXiv 复检还发现 Context as Action：它将语言干预编译为时间序列 world model 的可组合上下文，值得作为受约束 reasoning 候选，而非直接当作通用 Agent 结论。
 
 ## 今日要点
 
@@ -11,6 +11,10 @@
 3. **项目关注点是评测纪律而不是仓库热度。** 新项目 `timeseries-harness`、持续更新的 RigorML 与 Chronos/AutoGluon 都可提供候选工具面，但必须固定数据版本、forecast origin、checkpoint 与预算后再比较。
 
 ## 1. 时间序列基础模型最新研究
+
+- **2026-12-16｜[READit: Rapid and Efficient Attention-based Distillation for Irregularly Sampled Light Curves](https://arxiv.org/abs/2612.26645)**
+  - 摘要：面向异步多波段观测序列，采用教师—学生自蒸馏、时间锚定和物理启发的数据增强，在约 210 万条光变曲线上预训练；作者报告其训练开销低于对比式目标，并在分类、零样本/少样本迁移上优于所比较的时序和天文基线。
+  - 相关性判断：**中高（不规则采样 TSFM）**。对光伏站传感器缺失、不同采样频率的表征学习有方法学价值；领域从天文到能源的迁移仍须以时间顺序和站点隔离验证，不能由论文内基准直接推断。
 
 - **2026-12-15｜[Saturn: the frontier time-series foundation model for physical systems](https://arxiv.org/abs/2612.23735)**
   - 摘要：提出 CAFE 基准，以 46 个公开传感器数据集评估冻结表征对运行状态、漂移和事件的支持能力；Saturn 以时间拉伸预测和对比目标学习物理动态表示，作者报告 10M/20M 模型在该基准的 Elo 领先于更大的通用预测器。
@@ -39,6 +43,10 @@
   - 相关性判断：**高（AutoML Agent）**。可借鉴“可变代码 + 不可变评测”边界；实践中应补 rolling-origin、封存终测集和实验预算上限。
 
 ## 3. 时间序列 reasoning 模型最新研究
+
+- **2026-12-16｜[Context as Action: Composable Language Interventions for Time-Series World Models](https://arxiv.org/abs/2612.26681)｜[官方代码与基准](https://github.com/AAU-Multimodal-Reasoning-Research-Group/context-as-action)**
+  - 摘要：把语言描述的干预表示为可组合的上下文动作，并用于条件化时间序列 world model；论文标注为 AAAI 2027 主会录用，代码和基准已公开。
+  - 相关性判断：**高（受约束时序 reasoning / world model）**。适合研究“文字规则或操作如何改变未来轨迹”，但应把语言干预映射到可审计、可执行的变量变更，并对未见干预、反事实有效性及文本—数值对齐逐项复核；它不是完整的自治建模 Agent。
 
 - **2026-12-14｜[Ask Twice: Turning a Frozen Quantile Forecaster into a Path Generator](https://arxiv.org/abs/2612.23306)**
   - 摘要：对同一冻结预测器分别查询原序列与一阶差分，以两次输出推导未来相邻时点相关性，在保持分位数边际的同时采样整段路径；作者在 32 个发布后目标来源上报告峰值 CRPS 相对历史 AR(1) copula 降低。
@@ -90,6 +98,6 @@
 
 ## 6. 检索范围、空窗与方法说明
 
-- 本轮用 [arXiv API](https://info.arxiv.org/help/api/)、论文原页、[GitHub REST API](https://docs.github.com/rest) 的仓库/提交元数据、官方发布页及 [DailyArXiv Time Series 栏](https://github.com/zezhishao/DailyArXiv#time-series) 交叉检索。DailyArXiv 的可见更新明显滞后，故仅作线索而不作为日期判断依据。
-- 截至检索完成，arXiv 日期查询未返回 2026-12-16 至 17 日直接聚焦 TSFM、时序建模 Agent 或时序 reasoning 的新首发；本期以 12 月 14–15 日可核验增量为主。所有性能数字均为作者或维护者陈述，尚非独立复现。
+- 本轮用 [arXiv API](https://info.arxiv.org/help/api/)、论文原页、[GitHub REST API](https://docs.github.com/rest) 的仓库/提交元数据、官方发布页及 [DailyArXiv Time Series 栏](https://github.com/zezhishao/DailyArXiv#time-series) 交叉检索。DailyArXiv 公开 README 的 **Last update 为 2026-11-06**，其 Time Series 栏没有本轮 12 月条目；这是超窗/日期不一致的补检结论，故不以它确认本期新增，仅作低优先级线索。
+- 10:18 CST 的 arXiv API 复检返回 2026-12-16 的新增投递，已补入 READit 与 Context as Action；其余 12 月 16 日泛时序论文（如不规则多变量预测、PhaseOT）因不直接覆盖 TSFM、Agent/reasoning 或 PV 重点而未列为主条目。GitHub/Hugging Face 在本轮复检中未找到可由一手元数据确认、比已列项目更晚的专用时序 Agent/harness/PV 新项目。所有性能数字均为作者或维护者陈述，尚非独立复现。
 - 下轮优先：复查 Saturn 的 CAFE 协议是否覆盖现实中的缺失/不规则采样；比较 AskTwice 在 PV 超阈值和 ramp 事件上的校准；把 WindSage 的动作、天气数据版本、专家预测与揭晓标签纳入同一 origin-time 审计表。
