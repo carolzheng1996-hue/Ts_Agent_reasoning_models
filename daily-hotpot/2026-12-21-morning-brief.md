@@ -1,24 +1,19 @@
-# 时间序列研究晨间简报｜2026-12-21
+# 2026-12-21 时间序列 Agent / Reasoning 晨间简报
 
-检索时间：2026-12-21（北京时间）；窗口：2026-09-21 至 2026-12-21。论文日期为 arXiv 首次提交日期；项目日期为 GitHub API 返回的最近推送时间，并非首次发布。以下论文为预印本，性能数字来自作者报告，尚需独立复现。本次检索未确认 12 月 18 日以来符合主题的新论文，以下补充窗口内值得跟进的工作。
+- 检索时间：2026-12-21 15:35–15:38 CST；窗口：2026-09-21 至 2026-12-21（含首尾）。论文日期采用 arXiv 首次提交日期；项目注明 GitHub 创建日期。以下按日期倒序，论文结果均为作者报告，未经独立复现。
+- 今日重点：冻结的时序基础模型可通过事件间隔接口处理不规则采样；Agent 的在线学习须严格区分预测、结果揭晓和策略更新。光伏预测应同时评估零发电概率和正功率分布。
 
-## 基础模型
+## 论文与项目（按日期倒序）
 
-- **TimeH2O**｜2026-12-08｜[arXiv](https://arxiv.org/abs/2612.13597)。用真实序列与时间因果模型先验生成的合成序列训练零样本概率预测模型，并以适配器接入已知未来协变量。作者报告 fev-bench 和 GIFT-Eval 表现较强。**相关性：高**，可作为 Agent 的预测工具和合成数据基线。
+- **2026-12-17｜基础模型｜[Time Series Foundation Models Can Be Effective Forecasters for Irregular Time Series](https://arxiv.org/abs/2612.29573)**：以事件值和事件间隔构造输入，使冻结的 TSFM 在无需规则网格插补时预测下一事件的数值及时间。作者报告在 85 条序列和五个 TSFM 上，数值误差优于规则网格接口。**相关性：高**；可用于缺测 SCADA / 传感器场景，需验证不同采样机制及未来信息隔离。
+- **2026-12-16｜时序 reasoning｜[Context as Action: Composable Language Interventions for Time-Series World Models](https://arxiv.org/abs/2612.26681)**：研究把语言上下文作为可组合干预，用于时序世界模型的条件预测和反事实建模。**相关性：高**；对天气告警、设备检修和限电事件的条件化有启发，须核实文本在预测时点是否已知。
+- **2026-12-08｜基础模型｜[TimeH2O: A Foundation Model for Time Series Forecasting](https://arxiv.org/abs/2612.13597)**：用真实序列及合成时序因果模型的样本训练零样本概率预测模型，并提供未来已知协变量适配器。**相关性：高**；可作为能源数据稀缺情形的基线，应以时间切分评估概率校准。
+- **2026-12-01｜光伏预测｜[A Discrete-Continuous Mixture Formulation for Diffusion-Based Probabilistic Forecasting of Photovoltaic Power](https://arxiv.org/abs/2612.01749)**：结合零值概率和正功率的扩散分布，处理光伏数据中大量零发电观测。**相关性：高**；适合比较夜间、日出日落及功率突变下的校准和 CRPS。
+- **2026-11-25｜时序 reasoning｜[Put the World Back: Timestamps Matter in Time Series Reasoning](https://arxiv.org/abs/2611.34848)**：通过时间戳干预检查数值序列与外部事件的对齐。**相关性：高**；可将时间错位、时区变化及未来事件泄漏纳入 Agent 评测。
+- **2026-10-04 创建｜GitHub / Agent 工具｜[TensorLink-AI/ephemeris-mcp](https://github.com/TensorLink-AI/ephemeris-mcp)**：为 Agent 提供时序预测 MCP 服务，README 描述支持多种零样本基础模型、路由与集成。**相关性：高**；可参考工具接口和预测区间设计，模型效果与依赖需独立核验。GitHub API 显示最近代码推送为 2026-11-23；创建时间不代表本日新增。
+- **2026-09-21｜时序 Agent｜[When Tomorrow Becomes Today: Self-Evolving Policies for Agentic Time-Series Forecasting](https://arxiv.org/abs/2609.24862)**：TimEvolve 使用预测结果揭晓后的延迟反馈，持续调整专家信任、Agent 路径和干预强度。**相关性：高**；对在线策略有直接价值，复现时必须按预测、揭晓、更新的时间顺序运行，避免未来标签泄漏。
 
-## 建模 Agent
+## DailyArXiv 补检与来源限制
 
-- **TimeRSI**｜2026-10-14，修订 10-15｜[arXiv](https://arxiv.org/abs/2610.19725)。编码 Agent 根据任务修改冻结基础模型的预测流水线，以历史窗口误差迭代，并在部署时自适应选择流水线；作者报告覆盖 198 项任务。**相关性：高**，直接对应 Agent 驱动的自动实验和部署闭环；需留意回测与最终评估的时间隔离。
-
-## Reasoning 与基础模型结合
-
-- **RuleCast**｜2026-12-04｜[arXiv](https://arxiv.org/abs/2612.07602)。将语言模型提出的业务规则转为预测约束、输入变换或协变量效应，先用历史数据排除矛盾规则，再以预测期之前的回测筛选。**相关性：高**，展示如何验证推理结果并安全地接入冻结 TSFM；结果为论文报告。
-- **RECAST**｜2026-12-06｜[arXiv](https://arxiv.org/abs/2612.09949)。比较模型选择、代码生成与直接修订三种协作方式，让 LLM 根据文本上下文直接修订 TSFM 预测。**相关性：高**，适合对照评估文本推理对数值预测的边际贡献；作者指出上下文信息量是关键因素。
-
-## GitHub：Agent 与实验平台
-
-- **TSFLab**｜最近推送 2026-11-03 UTC；创建于 2026-03-25｜[GitHub](https://github.com/D2I-Group/TSFLab)。面向编码 Agent 的时间序列研究工作台，提供模型目录、数据集和统一实验运行器。**相关性：高**，可作预测实验 harness；近期推送不代表仓库为新建项目。
-- **timeseries_forecasting_agent**｜最近推送 2026-11-02 UTC；创建于 2026-06-02｜[GitHub](https://github.com/bmfmancini/timeseries_forecasting_agent)。多 Agent 工作流覆盖模型选择、统计预测和报告生成。**相关性：高**，适合参考端到端自动建模流程；成熟度和预测质量有待实际验证。
-- **TimeCopilot**｜最近推送 2026-12-06 UTC；创建于 2025-06-18｜[GitHub](https://github.com/TimeCopilot/TimeCopilot)。面向预测任务的 Agent 项目。**相关性：高**，适合检查自然语言驱动预测与工具编排；近期推送并不等同于新版本发布。
-
-检索来源包括 arXiv、GitHub 项目页及 GitHub API；搜索结果受索引覆盖与更新时间影响，不能视作完整清单。项目最近推送时间不保证与所述功能直接相关。
+- 已直接检查 [DailyArXiv README 的 Time Series 条目](https://github.com/zezhishao/DailyArXiv#time-series)。其中收录相关窗口内论文，例如 2026-11-03 的 TEMPO 及 2026-11-02 的概率 TSFM 校准研究。README 中部分条目日期可能对应索引或版本更新，不能直接当作首发日期；需逐篇回 arXiv 核对。该栏更新滞后，作为低优先级补充，不用来断言今日无新论文。
+- 本次检索 arXiv、GitHub 搜索与 API、DailyArXiv；未发现可核验的本日新论文或项目。项目 README 是维护者描述而非独立性能证据。光伏论文及若干背景条目在前次简报中已出现，保留以覆盖研究主题。
