@@ -1,20 +1,24 @@
-# 2026-12-22 时间序列 Agent / Reasoning 晨间简报
+# 时间序列研究晨间简报｜2026-12-22
 
-- 检索时间：2026-12-22（北京时间）；窗口：2026-09-22 至 2026-12-22。论文以首次提交日期为准；版本更新和项目创建另行标注。按日期倒序；论文效果为作者报告，尚未独立复现。部分条目曾在前期简报出现。
-- 重点：SolarJEPA 将云变化与未来太阳能状态对齐；RuleCast 将语言模型提出的规则经历史检验后注入冻结时序模型；CastWorld 提供面向预测 Agent 的评测框架。
+检索时间：2026-12-22（中国标准时间）；范围：2026-09-22 至 2026-12-22。来源包括 arXiv、GitHub 仓库搜索及项目页；论文结论为作者报告，预印本尚待独立验证。本期补充近期值得关注的研究，不代表均在昨日首次发布。
 
-## 论文与项目
+## 基础模型
 
-- **2026-12-15｜光伏预测｜[SolarJEPA](https://arxiv.org/abs/2612.24096)**：多模态自监督预测框架将云运动表征与未来太阳状态变化对齐，并以时间加权降低延迟不确定性；作者在三个基准上评估缺失输入及跨站迁移。**相关性：高**，适合探索云图和光伏功率联合建模。
-- **2026-12-14 版本更新｜时序 reasoning｜[ReasonCast v2](https://arxiv.org/abs/2608.01875)**：联合生成预测和可逐项检查的推理，配套 ReasonTS-Bench。**相关性：高**；首次提交为 2026-08-03，超出窗口，此处仅因窗口内 v2 更新而列出，不能视为新论文。
-- **2026-12-08｜基础模型｜[TimeH2O](https://arxiv.org/abs/2612.13597)**：结合真实序列与时序因果先验生成的数据训练零样本概率预测模型，并提供未来已知协变量适配器。**相关性：高**，可作为能源预测概率基线。
-- **2026-12-04｜reasoning / 基础模型｜[RuleCast](https://arxiv.org/abs/2612.07602)**：将语言模型给出的规则先用历史数据排除或回测，再通过输入、输出或协变量接口作用于冻结 TSFM。**相关性：高**；对限电、停机等领域规则有启发，须验证预测时点可得性。
-- **2026-12-01｜光伏概率预测｜[离散—连续混合扩散模型](https://arxiv.org/abs/2612.01749)**：分别建模零发电概率和正功率分布。**相关性：高**；作者在三个电站报告相较无界扩散模型的 CRPS 改善，值得检查跨电站校准。
-- **2026-11-13 创建｜GitHub / Agent harness｜[CastWorld](https://github.com/CastWorld-Bench/CastWorld)**：面向上下文感知时序预测 Agent 的开放基准和 harness，README 描述 25 个数据集及质量、执行、可信度和资源效率评测。**相关性：高**；GitHub API 显示最近代码推送 2026-12-07，创建日期不代表今日新增。
-- **2026-11-03｜时序 Agent｜[GlucoAgent](https://arxiv.org/abs/2611.04126)**：根据个体多模态上下文动态编写运行分析代码，生成血糖预测及证据。**相关性：高**；可借鉴按样本选择工具和回测的机制，应用到光伏前需重新验证。
-- **2026-10-14｜Agent / AutoML｜[TIMERSI](https://arxiv.org/abs/2610.19725)**：编码 Agent 根据历史窗口的误差迭代修改冻结基础模型的预测流水线，再按相似条件选择方案。**相关性：高**；适合比较自动管线搜索，须防止验证窗口泄漏。
+- **Time Series Foundation Models on the Edge**｜2026-11-23，[arXiv](https://arxiv.org/abs/2611.30404)，NeurIPS 2026 TS-LIMITS workshop。比较九种基础模型配置的流式刷新、精度和资源开销；作者报告 TiRex-2 在所测配置中兼顾三项要求。**相关性：高**，为边缘 Agent 选择可持续刷新预测工具提供部署证据；结论限于论文实验。
 
-## DailyArXiv 补检与检索限制
+## Agent 与推理研究
 
-- 已直接检查 [DailyArXiv 的 master 分支 README / Time Series](https://github.com/zezhishao/DailyArXiv#time-series)，其中收录窗口内的 GlucoAgent（README 标注 11 月 3 日，见上）及 [概率 TSFM 校准研究](https://arxiv.org/abs/2611.03592)（README 标注 11 月 2 日）。该栏更新滞后，作为低优先级补充；其他版本日期与首次提交可能不一致，应逐篇核对。
-- 本次检索 arXiv、GitHub 搜索及 API、DailyArXiv，未找到可确认当天首次发布的相关条目。GitHub 功能描述来自项目维护者；检索覆盖不保证穷尽。
+- **TimeOmni-o1**｜2026-10-14，[arXiv](https://arxiv.org/abs/2611.12902)。双向连接时间序列基础模型与 LLM，让基础模型编码序列、LLM 结合文本推理，再以推理结果条件化预测；提出跨 12 个领域的 MMTR 数据集。**相关性：高**，直接连接多模态推理与基础模型预测。
+- **Perceive, Solve, Reason**｜2026-10-16，[arXiv](https://arxiv.org/abs/2610.23521)。研究专用序列编码器与感知、求解、推理的分阶段训练；作者报告按阶段训练在其评测中优于混合训练。**相关性：高**，为时间序列 reasoning 能力训练与评估提供方法。
+- **L-TSF**｜2026-12-01，[arXiv](https://arxiv.org/abs/2612.01977)。以逻辑启发的形式组织预测假设和适配，先全量微调，再按参数敏感度选择部分参数重训。**相关性：中**，主要是逻辑启发的模型设计，并非证明模型具备显式推理能力。
+
+## GitHub 项目
+
+以下日期为 GitHub API 返回的创建或最近推送时间（UTC），推送不等于新版本发布；项目功能依据仓库描述，未进行代码审计。
+
+- **[audit-papers](https://github.com/LHFalcao/audit-papers)**｜创建 2026-11-29，推送 2026-12-21。面向时间序列预测研究的多 Agent 规划、编码和审查，强调实验及论断可追溯。**相关性：高**，可作为研究 Agent 的审计工作流参考。
+- **[langgraph-time-series-forecasting](https://github.com/0ut-lier/langgraph-time-series-forecasting)**｜创建及推送 2026-12-19。描述为基于 LangGraph 与本地 Llama 的多 Agent 预测系统，包含模型路由和回测。**相关性：高**，适合观察 Agent 编排与评测接口；成熟度待验证。
+- **[falak-validate](https://github.com/mohamadtarabulsi/falak-validate)**｜创建 2026-12-20，推送 2026-12-21。提供预测比较、避免未来信息泄漏的回测与区间校准。**相关性：高**，可作为预测 Agent 的验证 harness 候选，实际实现与质量需自行核查。
+- **[aws-sagemaker-automlv2-forecasting](https://github.com/tamzid2001/aws-sagemaker-automlv2-forecasting)**｜创建 2026-12-16，推送 2026-12-20。SageMaker AutoML V2 时间序列预测示例，包含面向 Agent 的编排。**相关性：中**，提供云端 AutoML 集成思路，使用涉及云资源成本。
+
+检索提示：本期未确认近三个月内可单独归为新发布的时间序列 Agent 论文；上述 Agent 研究条目侧重可用于 Agent 的推理模型，项目则独立列出。GitHub 项目近期推送不代表成熟或经过同行评审。
