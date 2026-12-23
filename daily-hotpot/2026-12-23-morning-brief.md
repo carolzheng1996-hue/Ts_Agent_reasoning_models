@@ -1,21 +1,22 @@
-# 2026-12-23 时间序列 Agent / Reasoning 晨报
+# 时间序列研究晨间简报｜2026-12-23
 
-检索时间：2026-12-23 07:37（北京时间）；窗口：2026-09-23 至 2026-12-23。日期为论文首次提交日期；研究结论为作者报告，尚需独立复现。以下按日期倒序，部分是窗口内补充而非今日新发表。
+检索时间：2026-12-23 08:07 CST；窗口：2026-09-23 至 2026-12-23。论文为预印本，效果为作者报告，尚需独立复现。GitHub 日期为 API 返回的 UTC 时间；项目描述不代表已验证运行。
 
-- **2026-12-08｜TimeH2O：零样本概率预测基础模型**｜[arXiv](https://arxiv.org/abs/2612.13597)。混合真实序列与时序因果模型合成数据预训练，以分位数生成概率预测，并用适配器接入未来已知协变量。作者报告 fev-bench 和 GIFT-Eval 的较强结果。**相关性：高**，可作为 Agent 可调用的预测骨干，并检验天气协变量在光伏预测中的作用。
-- **2026-12-01｜光伏功率离散—连续混合扩散预测**｜[arXiv](https://arxiv.org/abs/2612.01749)。分类器预测零发电概率，扩散模型预测正值部分，处理零值质量与容量边界；三个电站的 CRPS 优于比较方法，但独立数据集上的方法排名未保持。**相关性：高**，适合评估概率预测与物理可行性。
-- **2026-11-19｜可解释光伏预测与可复现部署**｜[arXiv](https://arxiv.org/abs/2611.25894)。综述模型选择并在葡萄牙电站进行日前预测，结合自动模型搜索、解释与保形校准。**相关性：高**，为光伏 AutoML 和区间预测提供工作流参考。
-- **2026-11-03｜CoCo：将语言推理转成时间序列协变量**｜[arXiv](https://arxiv.org/abs/2611.05515v1)。LLM 将文本推理蒸馏成数值预测及置信度协变量，引导 TSFM；作者报告跨多个领域的实验结果。**相关性：高**，直接连接 reasoning 与基础模型，也是 DailyArXiv 补检所得。
-- **2026-11-03｜Continual AutoResearch：跨任务 Agent 记忆**｜[arXiv](https://arxiv.org/abs/2611.05108v1)。比较持久状态与重置 Agent，任务包括时间序列预测和表格 AutoML；记忆提高研究效率，但未稳定提高最终解质量。**相关性：高**，可指导预测 Agent 的记忆与评估 harness 设计；来自 DailyArXiv 补检。
-- **2026-10-14｜TimeRSI：自改进预测部署 Agent**｜[arXiv](https://arxiv.org/abs/2610.19725)。编码 Agent 修改冻结预测模型周边的管线，以历史窗口反馈迭代，再按相似条件选择管线。**相关性：高**，适合研究自动实验与回测驱动的部署；前日简报已收录，此处补充准确提交日期。
+## 基础模型
 
-## GitHub 候选：日期待核验，低优先级
+- **FlexCast**｜2026-11-13 首发｜[arXiv](https://arxiv.org/abs/2611.17862)：通过随机可见上下文与遮蔽目标训练，在统一接口中支持一步预测与迭代细化；作者报告有竞争力的零样本精度及更低推理延迟。**相关性：高**，为 Agent 按延迟与精度选择预测策略提供基础模型候选。
 
-- **日期不确定｜[timeseries_forecasting_agent](https://github.com/bmfmancini/timeseries_forecasting_agent)**：多 Agent 编排统计预测、基线、误差指标和报告。**相关性：高**；无法核实仓库创建或近期提交日期，不能确认位于窗口内。
-- **日期不确定｜[data-science-mcp](https://github.com/LiChenStuttgart/data-science-mcp)**：提供时间序列工具，包括统计模型、基础模型与 AutoGluon AutoML。**相关性：高**，可作为 Agent 工具接口参考；仓库日期未核实，不能判断是否为新项目。
+## Agent 与 reasoning
 
-## DailyArXiv 补检
+- **CastFSR v3**｜2026-11-08 修订，2026-08-04 首发｜[arXiv](https://arxiv.org/abs/2608.03031)：快速预测形成先验，慢速推理引入上下文，反思阶段检验约束，并以轨迹蒸馏及强化学习训练协调器。**相关性：高**；纳入依据是窗口内修订，不能视为新首发，实验采用历史上下文离线评估。
+- **TimeAgent**｜2026-12，期刊卷期｜[IEEE TKDE](https://ieeexplore.ieee.org/abstract/document/11702530)：免训练 Agent 搜索基础模型和输入窗口组合并构建预测集成。**相关性：高**，直接面向模型选择与可解释预测；具体在线发表日未确认，按卷期标注。
 
-已核查 [DailyArXiv README 的 Time Series 栏](https://github.com/zezhishao/DailyArXiv)：页面显示最后更新 2026-11-06，非近期完整清单。栏内 CoCo 和 Continual AutoResearch 均为 2026-11-03，已在上文补充并核对 arXiv 原始日期。TempoPFN 在列表标为 2026-11-02，但链接为 [2025 年首发论文的 v5](https://arxiv.org/abs/2510.25502v5)，版本更新与首发日期不同，降为背景材料，不计作窗口内新论文。
+## GitHub 新项目
 
-检索来源：arXiv、GitHub README 与搜索结果；GitHub API 日期核验不可用，候选项目不视为已确认的近期新增。未发现可确认的今日新论文，以上为窗口内值得关注的补充。
+- **langgraph-time-series-forecasting**｜创建及推送 2026-12-19 UTC｜[GitHub](https://github.com/0ut-lier/langgraph-time-series-forecasting)：项目自述使用 LangGraph 和本地 Llama，将回测、模型路由和诊断串成五节点工作流。**相关性：高**，可参考轻量 Agent harness；成熟度与运行效果未经验证。
+- **aws-sagemaker-automlv2-forecasting**｜创建 2026-12-16，推送 2026-12-20 UTC｜[GitHub](https://github.com/tamzid2001/aws-sagemaker-automlv2-forecasting)：面向 SageMaker AutoML V2 的时间序列预测和 Agent 编排示例。**相关性：中高**，适合研究托管 AutoML 工具调用及资源清理。
+- **baku-air-quality**｜创建 2026-12-18，推送 2026-12-21 UTC｜[GitHub](https://github.com/fardiab/baku-air-quality)：PM2.5 预测项目，结合 XGBoost、时间特征、SHAP、API 与 Agent 集成。**相关性：中**，可作为领域预测工具链案例。
+
+## 检索说明
+
+检索 arXiv 官方页面、IEEE、网页搜索及 GitHub 仓库搜索/API；未确认本次检索发现窗口内全新 reasoning 专项论文，故列出与推理直接相关的 CastFSR 修订。TimeThink 首发为 9 月 11 日，超出窗口；搜索结果中 PipelineTS 和 data-science-mcp 的 GitHub API 推送日期也早于窗口，均已排除。项目创建或推送不等同于正式发布，搜索结果并非穷尽。
