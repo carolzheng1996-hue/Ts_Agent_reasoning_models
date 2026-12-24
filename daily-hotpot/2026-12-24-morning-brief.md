@@ -1,18 +1,22 @@
-# 2026-12-24 时间序列 Agent / Reasoning 晨间简报
+# 时间序列研究晨间简报｜2026-12-24
 
-检索时间：2026-12-24（北京时间）；窗口：2026-09-24 至 2026-12-24。按所标注的发表、修订或项目活动日期倒序；项目活动不等于首次发布。预印本结果为作者报告，尚需独立验证。本次未发现可确认比前次简报更新的相关论文，以下补充窗口内值得关注的工作。
+检索时间：2026-12-24，Asia/Shanghai；范围：2026-09-24 至今。以下为本次发现的窗口内研究，不均为过去 24 小时新发布；论文结论来自作者摘要，尚未独立复现。
 
-- **2026-12-20｜GitHub 项目活动｜[Gnomon](https://github.com/TensorLink-AI/Gnomon)**：面向 Agent 的预测工具包，支持历史预测对比、结果记录和工具调用；仓库创建于 2026-07-28，本日期为 GitHub API 最近推送时间。**相关性：高**，适合研究 Agent 的评估与记忆机制。
-- **2026-12-14｜论文修订｜[Decision-Aligned Reinforcement Learning for Time-Series Foundation Models](https://arxiv.org/abs/2612.03928)**：首次提交 12-02；用强化学习将概率预测与排班、云资源及发电决策成本对齐。作者报告六种设置平均决策成本下降 25.8%，属于论文实验结果。**相关性：高**，为基础模型连接下游决策提供思路。
-- **2026-12-01｜光伏预测｜[离散—连续混合扩散模型](https://arxiv.org/abs/2612.01749)**：分别估计零发电概率和正功率分布，在三个电站上改善概率预测评分；独立数据集上模型相对排序未能复现。**相关性：高**，直接处理光伏功率边界与不确定性。
-- **2026-11-23｜GitHub 项目活动｜[ephemeris-mcp](https://github.com/TensorLink-AI/ephemeris-mcp)**：仓库创建于 10-04，此日期为 API 最近推送；提供面向 Agent 的时序基础模型预测、路由和集成接口。**相关性：高**，可作为工具调用与多模型调度参考；实际能力以部署版本为准。
-- **2026-11-04｜DailyArXiv 补检｜[Decouple to Reuse](https://arxiv.org/abs/2611.05993)**：将趋势和季节模式分别编码并检索，用于增强冻结的时序基础模型；作者在四个骨干模型上测试。**相关性：高**，与基础模型领域迁移及检索增强有关。
-- **2026-11-03｜GitHub 项目活动｜[TSFLab](https://github.com/D2I-Group/TSFLab)**：仓库创建于 03-25，此日期为 API 最近推送；为编码 Agent 提供模型、数据集目录与统一实验运行器。**相关性：高**，可参考时序研究 harness 的设计；项目早于窗口，故按窗口内活动而非新项目列出。
-- **2026-10-16｜推理论文｜[Perceive, Solve, Reason](https://arxiv.org/abs/2610.23521)**：构建覆盖感知、求解和推理的时序语言模型训练评测，研究序列编码与课程顺序。**相关性：高**，可用于设计时序 reasoning 能力评测。
-- **2026-10-14｜Agent 论文｜[TimeRSI](https://arxiv.org/abs/2610.19725)**：编码 Agent 将任务描述转为可执行预测流水线修改，并依据相似条件下的已完成预测选择流水线；10-15 有修订。**相关性：高**，直接面向基础模型自改进部署。
+## 基础模型
 
-## DailyArXiv 补检结论
+- **2026-11-30｜[Don't Forecast the Noise](https://arxiv.org/abs/2611.41588)**：提出在潜空间预测未来 patch 表征的预训练框架，减轻直接拟合原始噪声的压力。**相关性：高**，为时间序列基础模型预训练目标提供替代方案。
+- **2026-11-30｜[Zero-Shot Long-Term Forecasting in Foundation Models for Non-Autonomous Dynamical Systems](https://arxiv.org/abs/2611.41148)**：面向带外部驱动的动力系统，研究无需重新训练的长期零样本预测，强调长期动力学性质。**相关性：高**，适合评估基础模型在长时域的稳定性。
 
-已直接检查 [DailyArXiv README 的 Time Series 栏目](https://github.com/zezhishao/DailyArXiv#time-series)，页面标注最后更新 2026-11-06，栏目中 11-04 的 Decouple to Reuse 在本次窗口内，已列入。栏目包含旧论文新版本，不能把栏目日期一律当作首次发表日期；该源已有滞后，不能代表今天无新论文。
+## Agent 与评测
 
-检索来源包括 arXiv、GitHub 搜索和仓库 API、DailyArXiv README；覆盖受检索索引和来源更新频率限制。已有前几日晨报涉及的项目和论文在此按需补充，并不代表今日首次发布。
+- **2026-10-19 首发，10-21 更新｜[WhatIf-Bench](https://arxiv.org/abs/2610.26582)**：用数据中心、电网、交通和供水模拟器构建半合成干预预测任务；作者报告模型在未见干预值上性能明显下降。**相关性：高**，可用来考察预测 Agent 对外部干预和情景变化的处理；它是评测基准，并非 Agent 系统。
+
+## Reasoning
+
+- **2026-11-09｜[CastReasoner：Learning Evidence-Grounded Reasoning for Context-Aware Time Series Forecasting](https://arxiv.org/abs/2611.12285)**：通过多教师生成并筛选推理轨迹，再进行细粒度奖励训练，把上下文证据与预测关联起来。**相关性：高**，直接研究证据驱动的时间序列推理；效果仍需跨数据集复核。
+
+## GitHub：Agent / harness / AutoML
+
+- **2026-10-04 创建，2026-11-23 最近推送（UTC）｜[ephemeris-mcp](https://github.com/TensorLink-AI/ephemeris-mcp)**：面向 Agent 的时间序列预测 MCP 服务，项目介绍支持多个零样本基础模型、路由和集成预测。**相关性：高**，可作为 Agent 调用 TSFM 的工具层；模型覆盖与性能为项目自述，尚未实测。
+
+本次检索使用 arXiv、GitHub 项目页及 GitHub API；未将窗口外项目或无法核实日期的候选纳入。GitHub 推送日期表示仓库活动，不代表新版本发布。
