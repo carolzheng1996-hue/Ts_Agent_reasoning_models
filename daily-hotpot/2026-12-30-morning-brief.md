@@ -21,3 +21,13 @@
 ## 检索范围与局限
 
 本次检索 arXiv、ACL Anthology、GitHub 搜索及仓库 API，并直接补检 DailyArXiv README；关键词覆盖 time series foundation model、forecasting、agent、reasoning、AutoML、harness 与 photovoltaic。未全面遍历 OpenReview、各会议论文集、Hugging Face 或 GitHub Trending；未发现不代表不存在。GitHub 项目描述以仓库自述为准，功能与成熟度未经代码运行验证。
+
+## 08:06 补充检索
+
+- **2026-12-17｜不规则序列的基础模型接口**｜[arXiv](https://arxiv.org/abs/2612.29573)。将每次事件表示为观测值与相邻事件间隔，让冻结的 TSFM 同时预测下一事件的值和时间，无须先插值到规则网格。作者报告在 Time-IMM 的五个 TSFM 上，事件接口的归一化值误差均低于规则网格接口。**相关性：高**；为时序 Agent 处理稀疏、不规则输入提供工具接口选择，结果尚需独立复现。
+- **2026-12-03｜Fit2Mix**｜[arXiv](https://arxiv.org/abs/2612.04974)。使用局部拟合与历史多起点回测生成候选预测和组合权重，共享预训练参数仅 2,430 个。**相关性：高**；可作为资源受限环境下 Agent 的轻量预测候选；参数规模不包含每次请求中的局部拟合工作，性能为作者报告。
+- **2026-12-02 首发，12-14 修订｜Decision-Aligned Reinforcement Learning**｜[arXiv](https://arxiv.org/abs/2612.03928)。以决策成本而非单纯预测误差优化时序基础模型，研究排班、云资源和发电机组调度。**相关性：高**；为预测 Agent 的下游评价提供成本导向视角，论文并非 Agent 系统，效果为作者报告。
+- **2026-12-24 创建，12-29 最近推送（UTC）｜Time Series Forecasting with RNN, LSTM, GRU, and AI Agents**｜[GitHub](https://github.com/Zakaria-Karboua/WS_Time-Series-Forecasting-with-RNN-LSTM-GRU-and-AI-Agents) · [元数据](https://api.github.com/repos/Zakaria-Karboua/WS_Time-Series-Forecasting-with-RNN-LSTM-GRU-and-AI-Agents)。仓库描述关注循环神经网络与 AI Agent 时间序列预测。**相关性：中**；可作为教学或原型线索，成熟度及 Agent 实现未核验，最近推送不代表功能发布。
+- **2026-12-04 创建，12-29 最近推送（UTC）｜AI4TS**｜[GitHub](https://github.com/TimeSeries-AI/AI4TS) · [元数据](https://api.github.com/repos/TimeSeries-AI/AI4TS)。仓库描述面向人和 Agent 提供时间序列分析开放数据与评估协议。**相关性：高**；值得检查其数据和评估协议是否适合构建时序 Agent 基准，具体内容及可用性尚未运行验证。
+
+补充检索时间：2026-12-30 08:06（北京时间）；使用 arXiv 页面和 GitHub 仓库搜索 API。新增条目均处于三个月窗口，项目日期分别指创建和最近推送，不等同于功能发布日期。
